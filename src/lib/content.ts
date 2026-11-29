@@ -139,13 +139,13 @@ export const INTERNSHIPS: Internship[] = [
     ],
   },
   {
-    org: "Kshithiksha Foundation (NGO)", logo: kshitikshaLogo, role: "Content Writer Intern", place: "Remote", dates: "May 2025 – June 2025",
+    org: "Kshithiksha Foundation (NGO)", logo: kshitikshaLogo, role: "Content Writing & Marketing Intern", place: "Remote", dates: "07 May 2025 – 07 June 2025",
     responsibilities: [
       "Created blog posts, articles and campaign content for digital platforms.",
       "Developed storytelling content to support fundraising and awareness campaigns.",
       "Crafted donor-focused communication and researched audience-oriented content.",
     ],
-    projects: [], learnings: [], skills: ["Writing", "Storytelling", "Research"], media: [],
+    projects: [], learnings: [], skills: ["Writing", "Storytelling", "Research"], certificate: "/Kshithiksha_Internship_Certificate.pdf", media: [],
   },
   {
     org: "Kalpadakkal Constructions", role: "Business Representative", place: "Cochin, Kerala", dates: "March 2021 – Present",
@@ -232,8 +232,8 @@ export const BEYOND_CLASSROOM = [
     venue: "Marian Institute of Management, Kerala",
     description: "Represented Muthoot Business School as part of a four-member team in the Best Management Team event at the national-level management fest. The rounds tested team coordination, communication, problem-solving and decision-making under time pressure.",
     images: [
-      { src: caligoTeam1, caption: "Team at Marian Institute of Management" },
-      { src: caligoTeam2, caption: "Caligo 2026 team photograph" },
+      { src: caligoTeam2, caption: "Best Management Team event at Caligo 2026" },
+      { src: caligoTeam1, caption: "Caligo team at Marian Institute of Management" },
     ] as ExperienceGalleryItem[],
   },
 ];
@@ -285,8 +285,8 @@ export const REFLECTIONS: { id: string; title: string; paragraphs: string[]; ima
       "Reconstructing — In future case competitions, group projects, and workplace collaborations, I will speak up promptly and respectfully whenever clarity or fairness is at stake, rather than letting hesitation hold me back. I will also trust my teammates’ capabilities during high-stress tasks, focus on communicating the most critical information first, and treat setbacks as constructive feedback rather than measures of failure."
     ],
     images: [
-      { src: caligoTeam1, caption: "Caligo team at Marian Institute of Management" },
-      { src: caligoTeam2, caption: "Best Management Team event at Caligo 2026" }
+      { src: caligoTeam2, caption: "Best Management Team event at Caligo 2026" },
+      { src: caligoTeam1, caption: "Caligo team at Marian Institute of Management" }
     ]
   },
   {
