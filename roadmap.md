@@ -1,0 +1,5 @@
+- [ ] Show Customer Profile Survey skills in responsive columns without the “Skills developed” heading.
+- [ ] Show every ongoing status in green.
+- [ ] Apply bold, uppercase Playfair Display headings, requested type sizes, and black body text.
+- [ ] Add collapsible reflections using the uploaded PDF's titles and text.
+- [ ] Verify the certificate pictures, Setu link removal, tests, and desktop/mobile presentation.
