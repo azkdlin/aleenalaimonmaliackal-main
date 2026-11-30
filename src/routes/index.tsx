@@ -71,7 +71,7 @@ function Hero() {
           </div>
         </div>
         <div className="hero-portrait-wrap relative min-h-[340px] overflow-hidden rounded-[1.5rem] md:min-h-[520px]">
-          <Photo className="hero-portrait absolute inset-0 h-full w-full rounded-none border-0 object-cover object-[50%_22%]" />
+          <Photo className="hero-portrait absolute inset-0 h-full w-full rounded-none border-0 object-cover object-[53%_22%]" />
         </div>
       </div>
       <dl className="hero-stats mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -179,6 +179,7 @@ function Internships() {
                 <Field label="Projects undertaken">{x.projects.length > 0 && <Bullets items={x.projects} />}</Field>
                 <Field label="Key learnings">{x.learnings.length > 0 && <Bullets items={x.learnings} />}</Field>
                 <Field label="Skills developed">{x.skills.length > 0 && <div className="flex flex-wrap gap-2">{x.skills.map((s) => <Tag key={s}>{s}</Tag>)}</div>}</Field>
+                {x.role === "Business Analyst Intern" && <a href="#reflection-1" onClick={() => { document.getElementById("reflection-1")?.setAttribute("open", ""); }} className="link-underline inline-flex items-center gap-2 text-sm font-medium text-highlight"><BookOpen className="h-4 w-4" /> View reflection <ArrowUpRight className="h-3.5 w-3.5" /></a>}
               </div>
             </div>
             {x.certificate && <a href={x.certificate} target="_blank" rel="noreferrer" className="link-underline mt-5 inline-flex items-center gap-2 text-sm font-medium text-highlight"><Eye className="h-4 w-4" /> View certificate <ArrowUpRight className="h-3.5 w-3.5" /></a>}
@@ -271,7 +272,7 @@ function Projects() {
             </summary>
             <div className="project-content space-y-4 border-t border-border px-6 pb-6 pt-5">
               <Field label="Objective">{p.objective}</Field><Field label="Approach">{p.approach}</Field><Field label="My contribution">{p.contribution}</Field>
-              {p.skillsDeveloped && p.skillsDeveloped.length > 0 && <div className="border-t border-border pt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Skills developed</h4><div className="flex flex-wrap gap-2">{p.skillsDeveloped.map((skill) => <Tag key={skill.label}>{skill.label}</Tag>)}</div></div>}
+              {p.skillsDeveloped && p.skillsDeveloped.length > 0 && <div className="border-t border-border pt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Skills Developed</h4><div className="flex flex-wrap gap-2">{p.skillsDeveloped.map((skill) => <Tag key={skill.label}>{skill.label}</Tag>)}</div></div>}
               <Field label="Outcomes">{p.outcomes}</Field><Field label="Key takeaways">{p.takeaways}</Field>
               <div className="flex flex-wrap gap-2">{p.tools.map((t) => <Tag key={t}>{t}</Tag>)}</div>
               {(p.link || p.report) && <a href={p.report || p.link} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-highlight"><FileText className="h-4 w-4" /> View report <ArrowUpRight className="h-3.5 w-3.5" /></a>}
