@@ -26,6 +26,7 @@ import speakIndiaTokens from "@/assets/speak-india-debate-tokens.jpeg";
 import speakIndiaTeam from "@/assets/speak-india-team.jpeg";
 import speakIndiaSpeaker from "@/assets/speak-india-event-speaker.jpeg";
 import speakIndiaStageWide from "@/assets/speak-india-stage.jpeg";
+import leadershipLabImage from "@/assets/personal-leadership-map.webp";
 
 export const PROFILE = {
   wordmark: "ALM",
@@ -53,16 +54,10 @@ export const HIGHLIGHTS = [
 
 export const ABOUT = {
   paragraphs: [
-    "I am a PGDM (Global) student at Muthoot Business School with a Bachelor’s degree in Computer Applications from SRM Institute of Science and Technology. I am passionate about exploring the intersection of business and technology, particularly in data analytics and business analysis, where insights can be transformed into meaningful business decisions.",
-    "With strengths in communication, strategic thinking, and creativity, I enjoy approaching challenges with an analytical mindset while exploring innovative solutions. I aspire to bridge the gap between technology and business by combining data-driven thinking with a creative and strategic perspective.",
+    "Born in Kottayam and brought up in Kochi, Kerala, I am currently pursuing PGDM (Global) at Muthoot Business School, following a Bachelor's degree in Computer Applications from SRM Institute of Science and Technology.",
+    "I am passionate about the intersection of business and technology, particularly data analytics and business analysis. With strengths in communication, strategic thinking and creativity, I aspire to turn data-driven insights into meaningful business decisions.",
   ],
-  facts: [
-    { label: "Interests", value: "Business analytics, operations and strategy" },
-    { label: "Strengths", value: "Data analysis, reporting, stakeholder communication" },
-    { label: "Currently learning", value: "Power BI, Artificial Intelligence" },
-    { label: "Aspiration", value: "Innovate. Analyse. Make an impact." },
-    { label: "Approach", value: "Think strategically. Create creatively. Solve analytically." },
-  ],
+  growth: "I believe in giving my best, embracing change and turning setbacks into opportunities to become a better version of myself every day.",
 };
 
 
@@ -85,16 +80,16 @@ export const SKILLS: { group: string; icon: IconKey; items: string[] }[] = [
 // Editable examples — replace with your own goals.
 export const GOALS = {
   shortTerm: [
-    "Master analytics and data-driven decision-making.",
-    "Excel in Power BI and Microsoft Excel.",
-    "Develop expertise in B2C marketing.",
-    "Build a strong network across analytics and marketing.",
+    "Build mastery in analytics, research and B2C business skills.",
+    "Gain practical experience through roles in analytics and marketing.",
+    "Complete my PGDM with distinction and strong academic performance.",
+    "Secure a ₹15 LPA role, preferably at a MAANG company, as a Business Analyst or Market Research Analyst.",
   ],
   longTerm: [
-    "Become a Business Analyst at a leading MAANG company.",
-    "Build an international career in the GCC or Europe.",
-    "Pursue a degree in Law.",
-    "Establish and scale a chain of Airbnb properties.",
+    "Build an international career in the GCC or Europe and establish a permanent base there.",
+    "Transition from a conventional 9-to-5 career to focus fully on my entrepreneurial ventures and build a lasting legacy.",
+    "Pursue a law degree at Harvard.",
+    "Establish and scale a successful Airbnb and property-rental enterprise.",
   ],
 };
 
@@ -109,31 +104,48 @@ export const INTERNSHIP_OBJECTIVES = [
   { title: "Organisational practices", desc: "Learn processes, culture and governance in practice." },
 ];
 
+export type InternshipProject = { title: string; description: string; tags: string[] };
 export type Internship = {
   org: string; logo?: string; role: string; department?: string; place?: string; dates: string;
-  responsibilities: string[]; projects: string[]; learnings: string[]; skills: string[]; certificate?: string;
+  responsibilities: string[]; projects: string[]; projectDetails?: InternshipProject[]; analysis?: string[];
+  ongoingProjects?: string[]; learnings: string[]; skills: string[]; certificate?: string;
   media: { src: string; caption: string }[];
 };
 export const INTERNSHIPS: Internship[] = [
   {
-    org: "Muthoot Management Academy", logo: muthootGroupLogo, role: "Learning & Development Intern", department: "Learning & Development", dates: "Ongoing",
+    org: "Muthoot Management Academy", logo: muthootGroupLogo, role: "HR L&D Intern", department: "Human Resources · Learning & Development", dates: "Ongoing",
     responsibilities: [
-      "Customize and format PowerPoint presentations using Muthoot Group templates for training and development initiatives.",
-      "Coordinate with Head Office meetings for Junior Relationship Executives (JREs) transitioning to Assistant Manager roles.",
-      "Maintain and update employee assessment scores using Microsoft Excel and Google Sheets.",
-      "Support training coordination, assessment tracking and learning administration activities.",
+      "Adapt and format learning presentations using Muthoot Group templates to support employee training programmes.",
+      "Coordinate with Head Office on training and assessment activities for Junior Relationship Executives progressing to Assistant Manager roles.",
+      "Maintain employee assessment scores and training records using Microsoft Excel and Google Sheets.",
+      "Support learning administration, training coordination and assessment tracking across ongoing initiatives.",
     ],
-    projects: [], learnings: [], skills: ["PowerPoint", "Excel", "Google Sheets", "Training Coordination", "Video Editing & Post-Production", "Script Review & Editorial Quality Assurance"], media: [],
+    projects: [], ongoingProjects: ["Preparing pre-training learning content for the Muthoot Group's employee LMS by editing videos, recording voice-overs and verifying scripts, helping employees build foundational knowledge before in-person training sessions."],
+    learnings: [], skills: ["PowerPoint", "Excel", "Google Sheets", "Training Coordination", "Video Editing & Post-Production", "Voice-over Recording", "Script Review & Quality Assurance"], media: [],
   },
   {
     org: "The Muthoot Group", logo: muthootGroupLogo, role: "Business Analyst Intern", department: "Business Performance & Operations", place: "Cochin, Kerala", dates: "June 2026 – August 2026",
     responsibilities: [
-      "Supported the Business Performance & Operations team in tracking and analysing business performance metrics.",
-      "Prepared reports and analyses to support management in performance review and decision-making.",
-      "Worked with cross-functional teams at the corporate headquarters.",
+      "Developed an understanding of business performance management in financial services, including how targets, business levers, KRAs, MIS reports and incentive programmes work together.",
+      "Applied practical Excel, data validation, documentation and presentation skills to support reporting and performance analysis.",
+      "Contributed to customer profiling, regulatory data verification and branch-level business development activities.",
+      "Communicated and coordinated with customers, branch teams, managers and student volunteers to support survey and business initiatives.",
     ],
-    projects: ["Student Coordinator for a two-phase Customer Profile Survey commissioned by the Managing Director — managed task allocation, data collection and timelines, and compiled and presented the findings."],
-    learnings: [], skills: ["Data Analysis", "Reporting", "Team Coordination"], certificate: muthootInternshipCertificate, media: [
+    projects: [],
+    projectDetails: [
+      { title: "Q4 FY26 Investor Report Analysis", description: "Reviewed Muthoot Finance's Q4 FY26 investor report, analysed interest-income information, developed an interest-income projection for the coming year and prepared an organisational hierarchy chart.", tags: ["Financial Analysis", "Excel", "PowerPoint"] },
+      { title: "BPD Functions, Levers, KRAs and MIS", description: "Studied the responsibilities of Business Performance Department teams, the business levers and targets they monitor, employee KRAs and the MIS reports used to review performance.", tags: ["Business Performance", "MIS Reports", "KRAs"] },
+      { title: "Golden Fortnight Incentive Campaign", description: "Supported the design of a 14-day incentive campaign to help recover the Q1 FY27 target, including drafting the internal office memorandum and campaign presentation after gathering feedback from Cluster Branch Managers.", tags: ["Campaign Design", "IOM", "PowerPoint"] },
+      { title: "Customer Profiling Survey — Phases 1 and 2", description: "Coordinated a customer profiling exercise across Kerala and five other cities, supporting survey validation, volunteer guidance and customer calls to understand customer profiles and service preferences.", tags: ["Data Validation", "Survey Analysis", "Excel"] },
+      { title: "Gold Loan SUV Scheme Tracking", description: "Coordinated with Regional Managers to monitor branch-level progress on the Gold Loan SUV scheme and maintained an interest tracker with regular follow-ups.", tags: ["Branch Coordination", "Follow-up", "Excel"] },
+    ],
+    analysis: [
+      "Customers place the greatest value on fast loan processing, followed by loan amount per gram, interest rates, service quality and branch convenience.",
+      "Business/Trade customers form the largest identified segment at 26.24%, indicating an opportunity for more focused customer engagement.",
+      "Reliable reporting depends on accurate, validated information moving efficiently between branches, Head Office and Finance.",
+      "Employees respond more positively to individual rewards than branch-level rewards, as personal recognition can provide a stronger motivation to improve performance.",
+    ],
+    learnings: [], skills: ["Business Performance Analysis", "Financial Analysis", "Microsoft Excel", "Data Validation", "MIS Reporting", "Survey Coordination", "Stakeholder Communication", "Presentation Development"], certificate: muthootInternshipCertificate, media: [
       { src: bpdMeeting1, caption: "Working session with the Business Performance team" },
       { src: bpdMeeting2, caption: "Reviewing Muthoot Finance investor presentation and internship work" },
     ],
@@ -179,26 +191,58 @@ export const LEARNING_TEAM_INFO = {
 };
 export const LEARNING_TEAM: Entry[] = [];
 
+export type ProjectDetail = { heading: string; items?: { label?: string; text: string }[]; paragraphs?: string[]; note?: string };
 export type Project = {
   title: string; context: string; objective: string; approach: string; contribution: string;
-  tools: string[]; outcomes: string; takeaways: string; link?: string; report?: string;
-  skillsDeveloped?: { label: string; description: string }[];
+  tools: string[]; outcomes: string; takeaways: string; link?: string; linkLabel?: string; report?: string;
+  skillsDeveloped?: { label: string; description: string }[]; details?: ProjectDetail[]; image?: string; dataHighlights?: { value: string; label: string }[];
 };
 export const PROJECTS: Project[] = [
   {
     title: "Customer Profile Survey – Phase 1 & Phase 2", context: "Muthoot Finance Ltd. | Business Performance Department",
     objective: "To understand customer profiles, satisfaction levels, service expectations, and interest in the Safe Custody facility, enabling Muthoot Finance to identify customer needs and improve customer retention and service delivery.",
-    approach: "Conducted a two-phase customer survey, covering Kerala in Phase 1 and major markets outside Kerala in Phase 2. The process involved coordinating with branch teams, verifying survey forms, conducting telephonic customer feedback and in-depth calls, and performing data entry, cleaning, and validation using MS Excel.",
-    contribution: "Worked as the Student Coordinator for the survey, progressing from participation to a leadership role. Coordinated team members, monitored form verification, facilitated customer feedback calls, and ensured data accuracy. In Phase 2, coordinated survey activities across Bangalore, Chennai, Hyderabad, Madurai, and Vijayawada, handling customer interactions and gathering feedback on service experiences and the Safe Custody facility.",
-    skillsDeveloped: [
-      { label: "Data Management", description: "Data entry, cleaning, sorting, and validation." },
-      { label: "Communication", description: "Customer interaction and stakeholder coordination." },
-      { label: "Leadership & Teamwork", description: "Coordinating team members and managing survey activities." },
-      { label: "Analytical Thinking", description: "Interpreting customer feedback and identifying regional differences." },
-      { label: "Problem-Solving", description: "Addressing language barriers and resolving missing-data issues." },
-      { label: "Professional Skills", description: "Time management, accountability, and attention to detail." },
+    approach: "Coordinated the two phases of the survey, covering Kerala in Phase 1 and Hyderabad, Madurai, Vijayawada, Bangalore and Chennai in Phase 2. The work included aligning with project coordinators, branches and student volunteers; guiding branch visits; validating survey entries in Excel; and conducting customer calls to clarify responses and gather in-depth feedback. Worked alongside branch staff and surveyors fluent in Telugu, Tamil and Hindi to cross-check responses and minimise information lost in translation.",
+    contribution: "Supported the survey from field coordination through data validation and customer follow-up. Trained and guided student volunteers, worked with branch teams to maintain consistent data collection, checked entries for completeness and accuracy, and contacted customers directly when additional context or clarification was needed.",
+    details: [
+      { heading: "Survey execution", items: [
+        { label: "Coordination", text: "Coordinated Phase 1 in Kerala and Phase 2 across Hyderabad, Madurai, Vijayawada, Bangalore and Chennai with project coordinators, branches and student volunteers." },
+        { label: "Volunteer guidance", text: "Trained student volunteers and guided them through branch visits and survey procedures." },
+        { label: "Data validation", text: "Reviewed survey entries in Excel for completeness, consistency and accuracy." },
+        { label: "Customer follow-up", text: "Called customers directly to gather in-depth details and clarify incomplete or unclear responses." },
+        { label: "Multilingual coordination", text: "Worked with branch staff and surveyors fluent in Telugu, Tamil and Hindi, cross-verifying responses to preserve meaning across languages." },
+      ] },
+      { heading: "Key learnings", items: [
+        { label: "Communication and interpersonal skills", text: "Strengthened through regular interaction with customers, branch staff and student surveyors." },
+        { label: "Excel and data quality", text: "Developed practical skills in data organisation, validation and reporting." },
+        { label: "Team coordination", text: "Learned to align branches, customers and student volunteers to support consistent field-level data collection." },
+        { label: "Cross-language collaboration", text: "Built confidence working with local teams and cross-checking responses across languages." },
+      ] },
+      { heading: "Contribution to the organisation", items: [
+        { label: "Customer profiling support", text: "Helped coordinate data collection, validation and customer follow-up across locations, contributing to 658 survey responses." },
+        { label: "Improved data quality", text: "Helped identify and clarify incomplete or inconsistent entries through validation and direct customer calls." },
+        { label: "Customer insights", text: "Helped surface the factors influencing customer choice, including processing speed, loan amount per gram, interest rates, service and branch convenience." },
+        { label: "Segment opportunity", text: "The survey highlighted Business/Trade as a substantial customer segment for more focused engagement." },
+        { label: "Documentation", text: "Supported the preparation of survey summaries and validation notes for the Business Performance Department." },
+      ] },
     ],
-    tools: [], outcomes: "", takeaways: "", report: "/Aleena_Internship_Report_Muthoot_Finance.pdf",
+    dataHighlights: [
+      { value: "133", label: "Phase 1 responses" },
+      { value: "525", label: "Phase 2 responses" },
+      { value: "658", label: "Total responses" },
+    ],
+    skillsDeveloped: [
+      { label: "Data Management & Validation", description: "Validated survey entries in Excel for completeness, consistency and accuracy." },
+      { label: "Customer Communication", description: "Conducted direct customer calls to clarify responses and gather in-depth details." },
+      { label: "Team Coordination", description: "Aligned project coordinators, branches and student volunteers across locations." },
+      { label: "Volunteer Training", description: "Guided student volunteers and supported their branch visits." },
+      { label: "Cross-cultural Communication", description: "Worked with multilingual branch staff and surveyors across Telugu, Tamil and Hindi interactions." },
+      { label: "Analytical Thinking", description: "Reviewed customer responses to identify service preferences and customer segments." },
+      { label: "Documentation & Reporting", description: "Organised survey information and supported clear reporting of findings." },
+    ],
+    tools: ["Microsoft Excel", "Survey Coordination", "Customer Interviews", "Data Validation"],
+    outcomes: "The two phases recorded 658 responses in total: 133 in Phase 1 and 525 in Phase 2.",
+    takeaways: "The exercise strengthened my ability to coordinate people and information across locations, maintain data quality, communicate with customers and translate field-level feedback into useful business insights.",
+    report: "/Aleena_Internship_Report_Muthoot_Finance.pdf",
   },
   {
     title: "Setu", context: "Final year BCA project",
@@ -213,7 +257,60 @@ export const PROJECTS: Project[] = [
       { label: "UI/UX Design", description: "Designing a simple, accessible voice-first experience." },
       { label: "Testing & Documentation", description: "Conducting functional testing and preparing project documentation." },
     ],
-    tools: ["AI Speech Recognition", "Text-to-Speech", "Progressive Web App", "SQLite", "UI/UX Design"], outcomes: "", takeaways: "", report: "/Setu_Project_Report.pdf",
+    tools: ["AI Speech Recognition", "Text-to-Speech", "Progressive Web App", "SQLite", "UI/UX Design"], outcomes: "Developed a voice-first prototype that makes common school information easier to access through simplified, multilingual audio interactions.", takeaways: "The project strengthened my ability to lead a multidisciplinary technology project, translate user needs into product decisions and coordinate development, testing and documentation.", report: "/Setu_Project_Report.pdf",
+  },
+];
+
+export const IDEAS_IN_ACTION: Project[] = [
+  {
+    title: "Personal Leadership Map", context: "Leadership Lab | Classroom experience",
+    objective: "An exercise to reflect on my leadership identity, understand the experiences and values that shape me, and identify the strengths, challenges and guiding principles that influence how I lead.",
+    approach: "Mapped the personal experiences, values, strengths, challenges and support systems that shape my leadership approach, using reflection to identify the direction I want to grow towards.",
+    contribution: "Used the activity to connect self-awareness with practical leadership behaviours and define a personal North Star for the kind of leader I aspire to become.",
+    details: [
+      { heading: "Leadership reflection", items: [
+        { label: "Self-awareness", text: "Examining my experiences, strengths, weaknesses, values and purpose, and recognising how they influence my leadership approach." },
+        { label: "Core principles", text: "Identifying the values that guide my actions and decisions, including empathy, discipline and curiosity." },
+        { label: "Strengths and values", text: "Recognising adaptability, integrity and a growth mindset, alongside a commitment to continuous learning, independence and meaningful impact." },
+        { label: "Saboteurs and challenges", text: "Identifying tendencies such as perfectionism, hyper-achievement and overthinking that can sometimes create unnecessary pressure and stress." },
+        { label: "Support systems", text: "Acknowledging how my mother, friends, PGDM peers, family and mentors challenge my perspectives and support my growth." },
+        { label: "Leadership direction", text: "Using reflection, feedback, learning from setbacks and taking action to move forward with greater confidence and purpose." },
+      ], note: "My North Star: To become an influential leader who creates opportunities and empowers others." },
+    ],
+    skillsDeveloped: [
+      { label: "Self-awareness", description: "Reflecting on personal values, strengths and growth areas." },
+      { label: "Emotional intelligence", description: "Recognising the role of empathy and perspective-taking in leadership." },
+      { label: "Reflective thinking", description: "Using feedback and setbacks as inputs for development." },
+      { label: "Personal development", description: "Setting a purposeful direction for continuous growth." },
+    ],
+    tools: ["Leadership Reflection", "Self-assessment", "Personal Values Mapping"], outcomes: "Created a personal leadership map that connects values, strengths, growth areas and support systems to a clear leadership aspiration.", takeaways: "Effective leadership begins with self-awareness and grows through reflection, feedback, accountability and the ability to empower others.", image: leadershipLabImage,
+  },
+  {
+    title: "Design Thinking: Entrepreneurship Enabled by Design Thinking", context: "MARGA – Entrepreneurial Business Pitch | Team ASCOVA",
+    objective: "Develop an EV highway charging lounge concept that turns the waiting time at public charging stations into a comfortable and productive travel experience.",
+    approach: "Explored the needs of EV travellers and property owners, shaped an integrated charging-and-hospitality concept, assessed its market and financial feasibility, and developed a pilot proposal with a digital-platform contingency plan.",
+    contribution: "Contributed to the team-based business pitch by connecting customer empathy, market research, business modelling, financial analysis and strategic planning into a coherent entrepreneurial proposal.",
+    details: [
+      { heading: "Business concept and value proposition", items: [
+        { label: "The business idea", text: "Addressing the 20–40+ minute wait that EV travellers can experience at highway charging stations with a combined charging and hospitality destination." },
+        { label: "Value proposition", text: "Bringing multi-brand EV charging, an air-conditioned lounge, food and beverages, and clean traveller facilities together in one convenient stop." },
+      ] },
+      { heading: "Business model and strategic planning", items: [
+        { label: "Business model and feasibility", text: "Developing a pilot-stage model and assessing market opportunity through TAM, SAM and SOM, alongside unit economics, revenue potential and break-even requirements." },
+        { label: "Risk and customer analysis", text: "Using empathy mapping to understand the needs of EV travellers and property owners while identifying business risks and possible mitigations." },
+        { label: "Strategic planning", text: "Developing a Plan B: a unified digital platform offering live charger availability, price comparisons, a centralised wallet and route-based charger discovery." },
+      ] },
+      { heading: "Funding and pitch", paragraphs: ["Presented a ₹1.75 crore pilot-stage funding proposal to establish one highway charging lounge, with a target of 40+ charging sessions per day."] , note: "Key learning: Translating a business problem into a viable entrepreneurial opportunity requires market research, financial analysis, customer empathy, strategic thinking and collaborative decision-making." },
+    ],
+    skillsDeveloped: [
+      { label: "Design Thinking", description: "Framing the problem around user needs and experiences." },
+      { label: "Market Research", description: "Assessing market opportunity and customer segments." },
+      { label: "Financial Analysis", description: "Working with unit economics, revenue and break-even assumptions." },
+      { label: "Business Modelling", description: "Shaping the value proposition and pilot business model." },
+      { label: "Strategic Planning", description: "Developing alternatives and risk-mitigation options." },
+      { label: "Pitching & Collaboration", description: "Communicating a team-based business proposal." },
+    ],
+    tools: ["TAM / SAM / SOM", "Empathy Mapping", "Unit Economics", "Business Model Design", "Pitch Development"], outcomes: "Developed and pitched a pilot concept supported by a funding proposal and an operational target for charging sessions.", takeaways: "A viable business concept must connect a clearly understood customer problem with a differentiated value proposition, realistic economics and an adaptable strategy.", link: "/MARGA_Business_Pitch.pdf", linkLabel: "View pitch",
   },
 ];
 

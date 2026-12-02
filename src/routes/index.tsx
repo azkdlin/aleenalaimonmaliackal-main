@@ -11,7 +11,7 @@ import { NAV_ITEMS } from "@/components/portfolio/nav";
 import { Bullets, BtnLink, Card, Empty, Field, Section, Tag } from "@/components/portfolio/ui";
 import {
   ABOUT, BEYOND_CLASSROOM, CBT, CERTIFICATIONS, EDUCATION, GOALS, HIGHLIGHTS, HOBBIES,
-  INTERNSHIPS, LEARNING_TEAM, LEARNING_TEAM_INFO, PROFILE, PROJECTS, REFLECTIONS, SKILLS, type HobbyIconKey, type IconKey,
+  IDEAS_IN_ACTION, INTERNSHIPS, LEARNING_TEAM, LEARNING_TEAM_INFO, PROFILE, PROJECTS, REFLECTIONS, SKILLS, type HobbyIconKey, type IconKey,
 } from "@/lib/content";
 import photoAsset from "@/assets/profile-photo.jpeg";
 import { Button } from "@/components/ui/button";
@@ -78,7 +78,7 @@ function Hero() {
         {HIGHLIGHTS.map((h) => <div key={h.label} className="stat-card rounded-2xl border border-border bg-card px-5 py-5"><dd className="font-display text-3xl font-semibold text-highlight"><CountUp value={h.value} /></dd><dt className="mt-1 text-xs uppercase tracking-[.16em] text-muted-foreground">{h.label}</dt></div>)}
       </dl>
       <a href="#internships" className="card-glow mt-5 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
-        <Briefcase className="h-4 w-4 shrink-0 text-highlight" /><span><span className="text-muted-foreground">Current role: </span><span className="font-medium text-foreground">Learning &amp; Development Intern</span><span className="text-muted-foreground"> · Muthoot Management Academy</span></span>
+        <Briefcase className="h-4 w-4 shrink-0 text-highlight" /><span><span className="text-muted-foreground">Current role: </span><span className="font-medium text-foreground">HR L&amp;D Intern</span><span className="text-muted-foreground"> · Muthoot Management Academy</span></span>
       </a>
     </section>
   );
@@ -86,20 +86,14 @@ function Hero() {
 
 function About() {
   return (
-    <Section id="about" title="A little about me" className="pt-8 pb-14 md:pt-10 md:pb-16">
-      <div className="grid gap-10 md:grid-cols-[1fr_280px]">
-        <div className="max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground">
-          {ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}
-        </div>
-        <dl className="space-y-4 border-l border-border pl-6">
-          {ABOUT.facts.map((f) => (
-            <div key={f.label}>
-              <dt className="text-xs font-medium uppercase tracking-wider text-highlight">{f.label}</dt>
-              <dd className="mt-1 text-sm text-foreground">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+    <Section id="about" title="About Me" className="pt-8 pb-14 md:pt-10 md:pb-16">
+      <div className="max-w-4xl space-y-5 text-base leading-relaxed text-muted-foreground">
+        {ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}
       </div>
+      <aside className="mt-8 rounded-xl border border-[#ded4c5] bg-[#f5f0e6] px-6 py-5 text-[#3b3030] shadow-sm dark:border-[#b9a995] dark:bg-[#eee5d7]">
+        <h3 className="text-base font-bold text-[#382b2d]">The Way I Grow</h3>
+        <p className="mt-2 text-sm leading-relaxed text-[#625653]">{ABOUT.growth}</p>
+      </aside>
     </Section>
   );
 }
@@ -174,15 +168,35 @@ function Internships() {
               <p className={`text-xs uppercase tracking-wider ${x.dates.toLowerCase() === "ongoing" ? "text-success" : "text-muted-foreground"}`}>{x.dates}{x.place && ` · ${x.place}`}</p>
             </div>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
-              <Field label="Responsibilities">{x.responsibilities.length > 0 && <Bullets items={x.responsibilities} />}</Field>
+              <div className="space-y-6">
+                <Field label="Responsibilities"><Bullets items={x.responsibilities} /></Field>
+                {x.analysis && x.analysis.length > 0 && <Field label="Analysis"><Bullets items={x.analysis} /></Field>}
+                {x.ongoingProjects && x.ongoingProjects.length > 0 && <Field label="Ongoing project"><Bullets items={x.ongoingProjects} /></Field>}
+              </div>
               <div className="space-y-5">
-                <Field label="Projects undertaken">{x.projects.length > 0 && <Bullets items={x.projects} />}</Field>
                 <Field label="Key learnings">{x.learnings.length > 0 && <Bullets items={x.learnings} />}</Field>
-                <Field label="Skills developed">{x.skills.length > 0 && <div className="flex flex-wrap gap-2">{x.skills.map((s) => <Tag key={s}>{s}</Tag>)}</div>}</Field>
-                {x.role === "Business Analyst Intern" && <a href="#reflection-1" onClick={() => { document.getElementById("reflection-1")?.setAttribute("open", ""); }} className="link-underline inline-flex items-center gap-2 text-sm font-medium text-highlight"><BookOpen className="h-4 w-4" /> View reflection <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+                <Field label="Skills developed">{x.skills.length > 0 && <div className="flex flex-wrap gap-2">{x.skills.map((skill) => <Tag key={skill}>{skill}</Tag>)}</div>}</Field>
+                {x.role === "Business Analyst Intern" ? (
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                    {x.certificate && <a href={x.certificate} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-2 text-sm font-medium text-highlight"><Eye className="h-4 w-4" /> View certificate <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+                    <a href="#reflection-1" onClick={() => { document.getElementById("reflection-1")?.setAttribute("open", ""); }} className="link-underline inline-flex items-center gap-2 text-sm font-medium text-highlight"><BookOpen className="h-4 w-4" /> View reflection <ArrowUpRight className="h-3.5 w-3.5" /></a>
+                  </div>
+                ) : x.certificate && <a href={x.certificate} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-2 text-sm font-medium text-highlight"><Eye className="h-4 w-4" /> View certificate <ArrowUpRight className="h-3.5 w-3.5" /></a>}
               </div>
             </div>
-            {x.certificate && <a href={x.certificate} target="_blank" rel="noreferrer" className="link-underline mt-5 inline-flex items-center gap-2 text-sm font-medium text-highlight"><Eye className="h-4 w-4" /> View certificate <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+            {x.projectDetails && x.projectDetails.length > 0 && (
+              <div className="mt-7 border-t border-border pt-6">
+                <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-highlight">Projects undertaken</h4>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {x.projectDetails.map((project) => <div key={project.title} className="rounded-lg border border-border bg-background/70 p-4">
+                    <h5 className="font-semibold text-foreground">{project.title}</h5>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
+                  </div>)}
+                </div>
+              </div>
+            )}
+            {x.projects.length > 0 && <div className="mt-6"><Field label="Projects undertaken"><Bullets items={x.projects} /></Field></div>}
             {x.media.length > 0 && (
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{x.media.map((m) => <ImagePreview key={m.src} src={m.src} alt={m.caption} className="aspect-[4/3] rounded-md border border-border object-cover" />)}</div>
             )}
@@ -260,25 +274,46 @@ function LearningTeam() {
   );
 }
 
+function ProjectAccordion({ project }: { project: (typeof PROJECTS)[number] }) {
+  return (
+    <details key={project.title} className="project-card group rounded-2xl border border-border bg-card shadow-card">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
+        <div><p className="text-xs uppercase tracking-[.18em] text-highlight">{project.context}</p><h3 className="mt-2 text-lg font-bold text-foreground">{project.title}</h3><p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">Explore project details</p></div>
+        <span className="project-toggle mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-highlight"><ArrowUpRight className="h-4 w-4" /></span>
+      </summary>
+      <div className="project-content space-y-5 border-t border-border px-6 pb-6 pt-5">
+        {project.image && <ImagePreview src={project.image} alt={`${project.title} supporting visual`} className="max-h-44 w-auto max-w-full rounded-lg border border-border object-contain" />}
+        <Field label="Objective">{project.objective}</Field>
+        {project.details ? project.details.map((detail) => <section key={detail.heading} className="space-y-3">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-highlight">{detail.heading}</h4>
+          {detail.paragraphs?.map((paragraph) => <p key={paragraph} className="text-sm leading-relaxed text-muted-foreground">{paragraph}</p>)}
+          {detail.items && <ul className="space-y-3">{detail.items.map((item) => <li key={item.label || item.text} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><span className="mt-[.7rem] h-px w-3 shrink-0 bg-highlight"/><span>{item.label && <strong className="text-foreground">{item.label}: </strong>}{item.text}</span></li>)}</ul>}
+          {detail.note && <p className="rounded-lg bg-accent/60 px-4 py-3 text-sm font-medium leading-relaxed text-foreground">{detail.note}</p>}
+        </section>) : <><Field label="Approach">{project.approach}</Field><Field label="My contribution">{project.contribution}</Field></>}
+        {project.dataHighlights && project.dataHighlights.length > 0 && <div className="rounded-xl bg-accent/40 p-4"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-highlight">The data</h4><div className="grid grid-cols-3 gap-3">{project.dataHighlights.map((metric) => <div key={metric.label}><p className="font-display text-2xl font-semibold text-highlight md:text-3xl">{metric.value}</p><p className="mt-1 text-xs text-muted-foreground">{metric.label}</p></div>)}</div></div>}
+        {project.skillsDeveloped && project.skillsDeveloped.length > 0 && <div className="border-t border-border pt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Skills Developed</h4><div className="flex flex-wrap gap-2">{project.skillsDeveloped.map((skill) => <Tag key={skill.label}>{skill.label}</Tag>)}</div></div>}
+        {project.outcomes && <Field label="Outcomes">{project.outcomes}</Field>}
+        {project.takeaways && <Field label="Key takeaways">{project.takeaways}</Field>}
+        {project.tools.length > 0 && <div className="flex flex-wrap gap-2">{project.tools.map((tool) => <Tag key={tool}>{tool}</Tag>)}</div>}
+        {project.report && <a href={project.report} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-highlight"><FileText className="h-4 w-4" /> View report <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+        {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-highlight"><FileText className="h-4 w-4" /> {project.linkLabel || "View project"} <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+      </div>
+    </details>
+  );
+}
+
 function Projects() {
   return (
-    <Section id="projects" title="Applied learning" intro="Selected projects and practical work that connect classroom learning with real-world problem solving.">
-      <div className="space-y-4">
-        {PROJECTS.map((p) => (
-          <details key={p.title} className="project-card group rounded-2xl border border-border bg-card shadow-card">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
-              <div><p className="text-xs uppercase tracking-[.18em] text-highlight">{p.context}</p><h3 className="mt-2 text-lg font-bold text-foreground">{p.title}</h3><p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">Explore project details</p></div>
-              <span className="project-toggle mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-highlight"><ArrowUpRight className="h-4 w-4" /></span>
-            </summary>
-            <div className="project-content space-y-4 border-t border-border px-6 pb-6 pt-5">
-              <Field label="Objective">{p.objective}</Field><Field label="Approach">{p.approach}</Field><Field label="My contribution">{p.contribution}</Field>
-              {p.skillsDeveloped && p.skillsDeveloped.length > 0 && <div className="border-t border-border pt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Skills Developed</h4><div className="flex flex-wrap gap-2">{p.skillsDeveloped.map((skill) => <Tag key={skill.label}>{skill.label}</Tag>)}</div></div>}
-              <Field label="Outcomes">{p.outcomes}</Field><Field label="Key takeaways">{p.takeaways}</Field>
-              <div className="flex flex-wrap gap-2">{p.tools.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-              {(p.link || p.report) && <a href={p.report || p.link} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-highlight"><FileText className="h-4 w-4" /> View report <ArrowUpRight className="h-3.5 w-3.5" /></a>}
-            </div>
-          </details>
-        ))}
+    <Section id="projects" title="Applied Learning" intro="Projects and experiences where I have applied learning in professional and classroom settings.">
+      <div className="space-y-10">
+        <section>
+          <div className="mb-5"><h3 className="text-xl font-bold text-foreground">Industry in Action</h3><p className="mt-1 text-sm text-muted-foreground">Projects undertaken through professional and industry experience.</p></div>
+          <div className="space-y-4">{PROJECTS.map((project) => <ProjectAccordion key={project.title} project={project} />)}</div>
+        </section>
+        <section>
+          <div className="mb-5"><h3 className="text-xl font-bold text-foreground">Ideas in Action</h3><p className="mt-1 text-sm text-muted-foreground">Classroom projects that turn concepts into practical ideas and personal learning.</p></div>
+          <div className="space-y-4">{IDEAS_IN_ACTION.map((project) => <ProjectAccordion key={project.title} project={project} />)}</div>
+        </section>
       </div>
     </Section>
   );
@@ -483,7 +518,7 @@ function Index() {
       <Header />
       <main>
         <Hero /><About /><Education /><Skills /><Goals /><Internships /><Certifications />
-        <LearningTeam /><Projects /><Cbt /><BeyondClassroom /><Reflections /><Hobbies /><Contact />
+        <Projects /><LearningTeam /><Cbt /><BeyondClassroom /><Reflections /><Hobbies /><Contact />
       </main>
       <Footer />
       <a href="#home" aria-label="Back to top" className="back-to-top"><ArrowUp className="h-5 w-5" /></a>

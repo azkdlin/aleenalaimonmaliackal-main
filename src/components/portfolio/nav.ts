@@ -17,8 +17,8 @@ const all: NavGroup[] = [
   {
     label: "Academics",
     items: [
+      { id: "projects", label: "Applied Learning" },
       { id: "learning-team", label: "Learning Team" },
-      { id: "projects", label: "Projects" },
       ...(CBT.show ? [{ id: "cbt", label: "CBT — Current Business Trends" }] : []),
     ],
   },

@@ -8,10 +8,10 @@ import kshitikshaLogo from "@/assets/kshitiksha-foundation-logo.jpg";
 import muthootGroupLogo from "@/assets/muthoot-group-logo.jpg";
 
 describe("Academic details", () => {
-  it("does not attach a report link to Setu", () => {
+  it("keeps the Setu project report available", () => {
     const setu = PROJECTS.find((item) => item.title === "Setu");
     expect(setu).toBeDefined();
-    expect(setu?.report).toBeUndefined();
+    expect(setu?.report).toBe("/Setu_Project_Report.pdf");
   });
   it("uses BCA GPA 8.05 in overview and education", () => {
     expect(HIGHLIGHTS.find((item) => item.label === "BCA GPA")?.value).toBe("8.05");
@@ -39,9 +39,11 @@ describe("Academic details", () => {
 
   it("uses the three reflection titles from the supplied PDF", () => {
     expect(REFLECTIONS.map((item) => item.title)).toEqual([
-      "Reflection 1: My Internship at The Muthoot Group",
-      "Reflection 2: Connecting Practice and Theory",
-      "Reflection 3: Caligo Management Fest at Marian Institute of Management",
+      "Reflection 1: Stepping Beyond the Comfort Zone: My Internship at The Muthoot Group",
+      "Reflection 2: Connecting Practice and Theory: From Corporate Operations to the Classroom",
+      "Reflection 3: Communication and Courage Under Pressure: Caligo Management Fest",
+      "Reflection 4: Bridging the Tech-Finance Divide: Mastering the Accounting Equation",
+      "Reflection 5: Redefining Discourse: Insights from Speak for India (Kerala Edition 26–27)",
     ]);
   });
 });
