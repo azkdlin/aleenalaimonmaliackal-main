@@ -62,10 +62,10 @@ export const ABOUT = {
 
 
 export const EDUCATION = [
-  { degree: "PGDM (Global)", school: "Muthoot Business School", specialization: "", years: "2026 – 2028", status: "Ongoing", note: "", desc: "", logo: mbsLogo },
-  { degree: "Bachelor of Computer Applications", school: "SRM Institute of Science & Technology", specialization: "", years: "2023 – 2026", status: "Completed", note: "GPA 8.05", desc: "", logo: srmLogo },
-  { degree: "AISSCE CBSE (XII)", school: "Gregorian Public School", specialization: "", years: "2023", status: "Completed", note: "78.05%", desc: "", logo: gpsLogo },
-  { degree: "AISSE CBSE (X)", school: "Gregorian Public School", specialization: "", years: "2021", status: "Completed", note: "78%", desc: "", logo: gpsLogo },
+  { degree: "PGDM (Global)", school: "Muthoot Business School", specialization: "", years: "2026 – 2028", status: "Ongoing", note: "", desc: "Expanding my perspective on business, leadership and strategy while building the skills to turn knowledge into meaningful impact.", logo: mbsLogo },
+  { degree: "Bachelor of Computer Applications", school: "SRM Institute of Science & Technology", specialization: "", years: "2023 – 2026", status: "Completed", note: "GPA 8.05", desc: "Developed a strong foundation in technology and problem-solving, while discovering my interest in the intersection of business and technology.", logo: srmLogo },
+  { degree: "AISSCE CBSE (XII)", school: "Gregorian Public School", specialization: "", years: "2023", status: "Completed", note: "78.05%", desc: "Strengthened my ability to adapt, explore new interests and prepare for the next phase of my academic journey.", logo: gpsLogo },
+  { degree: "AISSE CBSE (X)", school: "Gregorian Public School", specialization: "", years: "2021", status: "Completed", note: "78%", desc: "Built my academic foundation, developing discipline, consistency and a willingness to learn.", logo: gpsLogo },
 ];
 
 export type IconKey = "users" | "flag" | "chart" | "laptop" | "languages";

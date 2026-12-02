@@ -121,14 +121,13 @@ function Education() {
   return (
     <Section id="education" title="Educational background">
       <ol aria-label="Education roadmap" className="relative ml-3 max-w-4xl border-l-2 border-highlight/30 pl-8">
-        {[...EDUCATION].reverse().map((e, i) => (
+        {EDUCATION.map((e) => (
           <li key={e.degree} className="relative min-w-0 pb-8 last:pb-0">
-            <span aria-hidden="true" className="absolute -left-[2.55rem] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-highlight bg-background font-display text-xs font-bold text-highlight">{String(i + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true" className="absolute -left-[0.62rem] top-2 h-4 w-4 rounded-full border-2 border-highlight bg-background" />
             <Card className="space-y-4">
-              <p className="text-xs font-medium text-highlight">{e.years}</p>
+              <div className="flex flex-wrap items-start justify-between gap-3"><h3 className="text-base font-bold text-foreground">{e.degree}</h3><p className="text-xs font-medium text-highlight md:text-right">{e.years}</p></div>
               {e.logo ? <ImagePreview src={e.logo} alt={`${e.school} logo`} className="h-14 w-14 rounded-md border border-border bg-card object-contain p-1" /> : <GraduationCap className="h-8 w-8 text-highlight" />}
               <div className="space-y-2">
-                <h3 className="text-base font-bold text-foreground">{e.degree}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{e.school}{e.specialization && ` · ${e.specialization}`}</p>
                 {e.desc && <p className="text-sm text-muted-foreground">{e.desc}</p>}
               </div>
@@ -175,7 +174,10 @@ function Internships() {
     <Section id="internships" title="Professional experience">
       <div className="space-y-5">
         {INTERNSHIPS.map((x) => (
-          <Card key={x.org + x.role}>
+          <div key={x.org + x.role}>
+          <details open={x.role !== "Business Analyst Intern"} className="group">
+          <summary className="mb-2 flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground"><span>{x.role} · {x.org}</span><ChevronDown className="h-4 w-4 text-highlight transition-transform group-open:rotate-180" /></summary>
+          <Card>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
                 {x.logo ? <ImagePreview src={x.logo} alt={`${x.org} logo`} className="h-11 w-11 rounded-md border border-border object-contain" /> : <span className="flex h-11 w-11 items-center justify-center rounded-md bg-accent font-display text-sm font-semibold text-accent-foreground">{x.org.slice(0, 1)}</span>}
@@ -220,6 +222,8 @@ function Internships() {
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{x.media.map((m) => <ImagePreview key={m.src} src={m.src} alt={m.caption} className="aspect-[4/3] rounded-md border border-border object-cover" />)}</div>
             )}
           </Card>
+          </details>
+          </div>
         ))}
       </div>
     </Section>
