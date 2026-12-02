@@ -123,7 +123,7 @@ function Education() {
       <ol aria-label="Education roadmap" className="relative ml-3 max-w-4xl border-l-2 border-highlight/30 pl-8">
         {EDUCATION.map((e) => (
           <li key={e.degree} className="relative min-w-0 pb-8 last:pb-0">
-            <span aria-hidden="true" className="absolute -left-[0.62rem] top-2 h-4 w-4 rounded-full border-2 border-highlight bg-background" />
+            <span aria-hidden="true" className="absolute -left-[2.5rem] top-2 h-4 w-4 rounded-full border-2 border-highlight bg-background" />
             <Card className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3"><h3 className="text-base font-bold text-foreground">{e.degree}</h3><p className="text-xs font-medium text-highlight md:text-right">{e.years}</p></div>
               {e.logo ? <ImagePreview src={e.logo} alt={`${e.school} logo`} className="h-14 w-14 rounded-md border border-border bg-card object-contain p-1" /> : <GraduationCap className="h-8 w-8 text-highlight" />}
