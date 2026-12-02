@@ -90,9 +90,28 @@ function About() {
       <div className="max-w-4xl space-y-5 text-base leading-relaxed text-muted-foreground">
         {ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}
       </div>
-      <aside className="mt-8 rounded-xl border border-[#ded4c5] bg-[#f5f0e6] px-6 py-5 text-[#3b3030] shadow-sm dark:border-[#b9a995] dark:bg-[#eee5d7]">
-        <h3 className="text-base font-bold text-[#382b2d]">The Way I Grow</h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#625653]">{ABOUT.growth}</p>
+      <div className="mt-8 grid max-w-5xl gap-4 md:grid-cols-2">
+        <article className="rounded-xl border border-border bg-card px-6 py-5 shadow-sm">
+          <h3 className="text-base font-bold text-foreground">Strengths</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+            <li>Adaptability and the ability to adjust to new environments and responsibilities.</li>
+            <li>Integrity and a strong sense of responsibility.</li>
+            <li>A growth mindset, curiosity and commitment to continuous learning.</li>
+            <li>Empathy and thoughtful communication.</li>
+          </ul>
+        </article>
+        <article className="rounded-xl border border-border bg-card px-6 py-5 shadow-sm">
+          <h3 className="text-base font-bold text-foreground">Areas I Am Working On</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+            <li>Managing perfectionism and high expectations of myself.</li>
+            <li>Reducing overthinking and avoiding unnecessary pressure.</li>
+            <li>Building a healthier balance between ambition and well-being.</li>
+          </ul>
+        </article>
+      </div>
+      <aside className="mt-5 rounded-xl border border-[#6f263d]/25 bg-[#6f263d] px-6 py-5 text-white shadow-sm dark:border-[#c69a88]/40 dark:bg-[#2b2025] dark:text-[#f5e9e3]">
+        <h3 className="text-base font-bold text-white dark:text-[#e4bcae]">The Way I Grow</h3>
+        <p className="mt-2 text-sm leading-relaxed text-white/90 dark:text-[#eadbd5]">{ABOUT.growth}</p>
       </aside>
     </Section>
   );
@@ -101,11 +120,11 @@ function About() {
 function Education() {
   return (
     <Section id="education" title="Educational background">
-      <ol aria-label="Education roadmap" className="grid lg:grid-cols-4">
+      <ol aria-label="Education roadmap" className="relative ml-3 max-w-4xl border-l-2 border-highlight/30 pl-8">
         {[...EDUCATION].reverse().map((e, i) => (
-          <li key={e.degree} className="relative min-w-0 border-l-2 border-highlight/30 pb-8 pl-8 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pt-10">
-            <span aria-hidden="true" className="absolute -left-4 top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-highlight bg-background font-display text-xs font-bold text-highlight lg:-top-4 lg:left-0">{String(i + 1).padStart(2, "0")}</span>
-            <Card className="h-full space-y-4 lg:mr-4">
+          <li key={e.degree} className="relative min-w-0 pb-8 last:pb-0">
+            <span aria-hidden="true" className="absolute -left-[2.55rem] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-highlight bg-background font-display text-xs font-bold text-highlight">{String(i + 1).padStart(2, "0")}</span>
+            <Card className="space-y-4">
               <p className="text-xs font-medium text-highlight">{e.years}</p>
               {e.logo ? <ImagePreview src={e.logo} alt={`${e.school} logo`} className="h-14 w-14 rounded-md border border-border bg-card object-contain p-1" /> : <GraduationCap className="h-8 w-8 text-highlight" />}
               <div className="space-y-2">
