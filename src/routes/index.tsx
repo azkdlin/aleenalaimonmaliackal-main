@@ -175,8 +175,8 @@ function Internships() {
       <div className="space-y-5">
         {INTERNSHIPS.map((x) => (
           <div key={x.org + x.role}>
-          <details open={x.role !== "Business Analyst Intern"} className="group">
-          <summary className="mb-2 flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground"><span>{x.role} · {x.org}</span><ChevronDown className="h-4 w-4 text-highlight transition-transform group-open:rotate-180" /></summary>
+          <details className="group">
+          <summary className="mb-2 flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground"><span className="flex flex-col gap-1"><span>{x.role} · {x.org}</span><span className="text-xs font-normal text-muted-foreground">Click to view experience</span></span><ChevronDown className="h-4 w-4 shrink-0 text-highlight transition-transform group-open:rotate-180" /></summary>
           <Card>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
